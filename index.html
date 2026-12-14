@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}[hidden]{display:none!important}</style>
+<title>Campus Commons</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one phone-width column, scrolling screen over a fixed tab bar */
+:root{
+  --ground:#dfe3ea;--bg:#f6f7f9;--card:#fff;--ink:#161a24;--mute:#5d6475;--line:#d9dde6;
+  --accent:#2f3fd0;--accent-ink:#fff;--soft:#e8eafc;
+  --open:#0f7a4a;--open-bg:#dff3e8;--busy:#8a5a00;--busy-bg:#fcefcf;--full:#b42330;--full-bg:#fbe2e4;
+  --display:"Bricolage Grotesque",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#07080c;--bg:#10121a;--card:#191c27;--ink:#eceef6;--mute:#9ca3b8;--line:#2b2f3e;
+  --accent:#95a1ff;--accent-ink:#0d1030;--soft:#242a4d;
+  --open:#6fdba8;--open-bg:#12372a;--busy:#f2c463;--busy-bg:#3b2e0e;--full:#ff969d;--full-bg:#431a20;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#07080c;--bg:#10121a;--card:#191c27;--ink:#eceef6;--mute:#9ca3b8;--line:#2b2f3e;
+  --accent:#95a1ff;--accent-ink:#0d1030;--soft:#242a4d;
+  --open:#6fdba8;--open-bg:#12372a;--busy:#f2c463;--busy-bg:#3b2e0e;--full:#ff969d;--full-bg:#431a20;color-scheme:dark}
+html,body{height:100%}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font:14px/1.5 var(--body)}
+#app{max-width:440px;height:100%;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;position:relative;overflow:hidden}
+main{flex:1;min-height:0;overflow-y:auto;padding:18px max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:30px;font-weight:800;line-height:1.05;letter-spacing:-.02em}
+h2{font-size:17px;font-weight:600}
+p{margin:0}
+.mute{color:var(--mute)} .small{font-size:12px}
+.stack{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;align-items:center}
+.wrap{display:flex;flex-wrap:wrap;gap:8px}
+.grow{flex:1;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:600}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+button.link{border:0;background:none;padding:4px 0;color:var(--accent)}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chip{border-radius:999px;padding:5px 12px;font-weight:500;font-size:13px}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+label{display:flex;flex-direction:column;gap:5px;font-weight:600;font-size:13px}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.open{background:var(--open-bg);color:var(--open)} .busy{background:var(--busy-bg);color:var(--busy)}
+.full{background:var(--full-bg);color:var(--full)} .none{background:var(--line);color:var(--mute)}
+.space{width:100%;text-align:left;font-weight:400;padding:14px;border-radius:14px}
+.fresh{height:3px;background:var(--line);border-radius:2px;margin:10px 0 5px;overflow:hidden}
+.fresh i{display:block;height:100%;background:var(--accent)}
+.avatar{width:40px;height:40px;border-radius:50%;background:var(--soft);color:var(--accent);display:grid;place-items:center;font:800 16px var(--display);flex:none}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+.tag.hit{background:var(--soft);border-color:transparent;color:var(--accent);font-weight:600}
+nav{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px)}
+nav button{border:0;border-radius:0;background:none;color:var(--mute);padding:13px 2px;font-size:12px}
+nav button[aria-current="page"]{color:var(--accent);box-shadow:inset 0 3px 0 var(--accent)}
+.badge{display:inline-block;background:var(--accent);color:var(--accent-ink);border-radius:999px;font-size:10px;min-width:16px;padding:0 4px;margin-left:4px}
+.toggle{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;flex-direction:row}
+.toggle input{width:20px;height:20px;flex:none;accent-color:var(--accent);margin-top:2px}
+.bubble{max-width:80%;padding:9px 13px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow-wrap:anywhere;align-self:flex-start}
+.bubble.me{align-self:flex-end;background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.composer{display:flex;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+#toast{position:absolute;left:16px;right:16px;bottom:70px;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;text-align:center;font-weight:500}
+.hero{font-size:44px}
+</style>
+
+</head>
+<body>
+<div id="app"></div>
+
+<script>
+(()=>{
+const KEY='campus-commons-v1', TTL=90*60000, NOW=()=>Date.now();
+const SPACES=[
+ {id:'uc',name:'University Center Library',where:'63 Fifth Ave · 6th floor',tags:['Quiet','Group rooms','Outlets'],s:'busy',age:8},
+ {id:'list',name:'List Center Library',where:'6 East 16th St · 8th floor',tags:['Quiet','Group rooms'],s:'open',age:14},
+ {id:'ucl',name:'University Center lounge',where:'63 Fifth Ave',tags:['Group rooms','Food OK'],s:'full',age:5},
+ {id:'arn',name:'Arnhold Hall lounge',where:'55 West 13th St',tags:['Outlets','Food OK'],s:'open',age:31},
+ {id:'des',name:'Design Center seating',where:'2 West 13th St',tags:['Group rooms','Outlets'],s:'busy',age:62},
+ {id:'jmk',name:'66 West 12th courtyard',where:'66 West 12th St',tags:['Food OK','Outdoor'],s:null,age:0}];
+const PEOPLE=[
+ {id:'maya',name:'Maya Chen',school:'Parsons',major:'Product Design',interests:['Sketching','Materials','Sustainability'],style:'Quiet side by side',free:'uc'},
+ {id:'theo',name:'Theo Alvarez',school:'Eugene Lang',major:'Philosophy',interests:['Philosophy','Writing','Russian'],style:'Talk it through',free:'list'},
+ {id:'priya',name:'Priya Nair',school:'Parsons',major:'Design and Technology',interests:['Coding','Web design','Sketching'],style:'Group work',free:null},
+ {id:'jonah',name:'Jonah Weiss',school:'Parsons',major:'Fine Arts',interests:['Oil painting','Materials','Film'],style:'Quiet side by side',free:'arn'}];
+const INTERESTS=['Sketching','Materials','Coding','Web design','Oil painting','Philosophy','Writing','Film','Sustainability','Russian'];
+const STYLES=['Quiet side by side','Talk it through','Group work'];
+const LABEL={open:'Open seats',busy:'Filling up',full:'Full'};
+
+function fresh(){const t=NOW();return{step:'welcome',email:'',tab:'spaces',filter:'All',space:null,chat:null,
+ me:{name:'',school:'Parsons',major:'',interests:[],style:STYLES[0]},
+ discover:false,share:false,status:null,
+ reports:Object.fromEntries(SPACES.filter(s=>s.s).map(s=>[s.id,{s:s.s,at:t-s.age*60000}])),
+ rel:{jonah:'incoming'},msgs:{},unread:{},blocked:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.reports)S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=document.getElementById('app');
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const person=id=>PEOPLE.find(p=>p.id===id), space=id=>SPACES.find(s=>s.id===id);
+const initials=n=>esc((n||'?').split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
+const report=id=>{const r=S.reports[id];return r&&NOW()-r.at<TTL?r:null};
+const pill=id=>{const r=report(id);return r?`<span class="pill ${r.s}">${LABEL[r.s]}</span>`:'<span class="pill none">No recent report</span>'};
+const ago=at=>{const m=Math.round((NOW()-at)/60000);return m<1?'just now':m+' min ago'};
+const freshness=id=>{const r=report(id);return `<div class="fresh"><i style="width:${r?Math.max(4,100*(1-(NOW()-r.at)/TTL)):0}%"></i></div><div class="small mute">${r?'Reported '+ago(r.at):'Be the first to report'}</div>`};
+const status=()=>S.status&&S.status.until>NOW()?S.status:null;
+const friends=()=>PEOPLE.filter(p=>S.rel[p.id]==='friends');
+const chips=(list,on,act)=>list.map(x=>`<button type="button" class="chip" data-act="${act}" data-v="${esc(x)}" aria-pressed="${on.includes(x)}">${esc(x)}</button>`).join('');
+const toggle=(k,title,sub,off)=>`<label class="toggle"><input type="checkbox" id="t-${k}" data-toggle="${k}" ${S[k]?'checked':''} ${off?'disabled':''}><span><b>${title}</b><br><span class="mute small">${sub}</span></span></label>`;
+
+function profileFields(){const m=S.me;return `
+ <label>Name<input id="f-name" data-field="name" value="${esc(m.name)}" placeholder="Your name" maxlength="40"></label>
+ <label>School<select id="f-school" data-field="school">${['Parsons','Eugene Lang','Mannes','College of Performing Arts','Other division'].map(o=>`<option ${o===m.school?'selected':''}>${o}</option>`).join('')}</select></label>
+ <label>Major<input id="f-major" data-field="major" value="${esc(m.major)}" placeholder="e.g. Industrial Design" maxlength="50"></label>
+ <b class="small">Interests</b><div class="wrap">${chips(INTERESTS,m.interests,'interest')}</div>
+ <b class="small">How you like to study</b><div class="wrap">${chips(STYLES,[m.style],'style')}</div>`}
+
+function onboarding(){
+ if(S.step==='welcome')return `<main><div class="stack" style="padding-top:36px">
+  <h1 class="hero">Campus<br>Commons</h1>
+  <p style="font-size:17px">Find a place to sit between classes. Meet someone to study with, if you want to.</p>
+  <div class="card row"><div class="grow"><h2>List Center Library</h2><div class="small mute">6 East 16th St · 8th floor</div></div>${pill('list')}</div>
+  <label>University email<input id="email" type="email" value="${esc(S.email)}" placeholder="name@newschool.edu" autocomplete="off"></label>
+  <p id="err" class="small" style="color:var(--full)" role="alert"></p>
+  <button class="primary" data-act="email">Continue</button>
+  <button class="link" data-act="sample">Explore with a sample profile</button>
+  <p class="small mute">Student concept prototype, not an official New School service. No email is sent and nothing leaves your browser.</p></div></main>`;
+ if(S.step==='profile')return `<main><div class="stack"><h1>Set up your profile</h1><p class="mute">Other students see this only if you join discovery.</p>${profileFields()}<p id="err" class="small" style="color:var(--full)" role="alert"></p><button class="primary" data-act="toPrivacy">Continue</button></div></main>`;
+ return `<main><div class="stack"><h1>You choose what's visible</h1><p class="mute">Both are off until you turn them on. Study spaces work either way.</p>
+  <div class="card">${toggle('discover','Join student discovery','Others can find your profile and send requests.')}</div>
+  <div class="card">${toggle('share','Share where I am','Only connections see it, and only while your status is active.',!S.discover)}</div>
+  <button class="primary" data-act="finish">Enter Campus Commons</button></div></main>`}
+
+function spacesView(){
+ if(S.space){const s=space(S.space),st=status(),here=S.discover?friends().filter(p=>p.free===s.id):[];
+  return `<div class="stack"><div><button class="link" data-act="back">‹ All spaces</button></div>
+  <h1>${s.name}</h1><p class="mute">${s.where}</p><div class="wrap">${s.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+  <div class="card"><div class="row"><h2 class="grow">Right now</h2>${pill(s.id)}</div>${freshness(s.id)}</div>
+  <div class="card stack"><h2>How busy is it?</h2><div class="wrap">${Object.entries(LABEL).map(([k,v])=>`<button data-act="report" data-v="${k}">${v}</button>`).join('')}</div><p class="small mute">Reports disappear after 90 minutes.</p></div>
+  ${here.length?`<div class="card stack"><h2>Connections here</h2>${here.map(p=>`<div class="row"><div class="avatar">${initials(p.name)}</div><span class="grow">${p.name}</span><button data-act="openChat" data-v="${p.id}">Message</button></div>`).join('')}</div>`:''}
+  <div class="card stack"><h2>Studying here?</h2>${!S.share?'<p class="small mute">Turn on "Share where I am" in Profile to tell your connections.</p>':st&&st.space===s.id?`<p>Your connections can see you're here until ${clock(st.until)}.</p><button data-act="clearStatus">Stop sharing</button>`:`<div class="wrap">${[30,60,120].map(m=>`<button data-act="checkin" data-v="${m}">${m<60?m+' min':m/60+' hr'}</button>`).join('')}</div>`}</div></div>`}
+ const F=['All','Open seats','Quiet','Group rooms','Outlets','Food OK'];
+ const list=SPACES.filter(s=>S.filter==='All'||(S.filter==='Open seats'?report(s.id)?.s==='open':s.tags.includes(S.filter)));
+ return `<div class="stack"><h1>Where to next?</h1><div class="wrap">${chips(F,[S.filter],'filter')}</div>
+ ${list.map(s=>`<button class="space" data-act="space" data-v="${s.id}"><div class="row"><h2 class="grow">${s.name}</h2>${pill(s.id)}</div><div class="small mute">${s.where}</div>${freshness(s.id)}</button>`).join('')||'<div class="card">No space has open seats reported right now. Choose All to see every space.</div>'}
+ <p class="small mute">Availability shown here is sample data.</p></div>`}
+
+function friendsView(){
+ if(!S.discover)return `<div class="stack"><h1>My friends</h1><div class="card stack"><h2>Discovery is off</h2><p>Nobody can see your profile. Turn it on to find students who want to study together.</p><button class="primary" data-act="enable">Turn on discovery</button></div></div>`;
+ const card=p=>{const r=S.rel[p.id];return `<div class="card stack"><div class="row"><div class="avatar">${initials(p.name)}</div><div class="grow"><h2>${p.name}</h2><div class="small mute">${p.school} · ${p.major}</div></div></div>
+  <div class="wrap">${p.interests.map(i=>`<span class="tag ${S.me.interests.includes(i)?'hit':''}">${i}</span>`).join('')}</div>
+  <div class="small">${p.style}${p.free?` · Free now${r==='friends'?' at '+space(p.free).name:''}`:''}</div>
+  ${r==='friends'?`<button data-act="openChat" data-v="${p.id}">Message</button>`:r==='sent'?'<button disabled>Request sent</button>':r==='incoming'?`<div class="row"><button class="primary grow" data-act="accept" data-v="${p.id}">Accept request</button><button data-act="decline" data-v="${p.id}">Decline</button></div>`:`<button class="primary" data-act="connect" data-v="${p.id}">Connect</button>`}</div>`};
+ const score=p=>(S.rel[p.id]==='incoming'?100:0)+p.interests.filter(i=>S.me.interests.includes(i)).length;
+ return `<div class="stack"><h1>My friends</h1><p class="small mute">Sample students. Shared interests are highlighted.</p>${PEOPLE.filter(p=>!S.blocked.includes(p.id)).sort((a,b)=>score(b)-score(a)).map(card).join('')}</div>`}
+
+function messagesView(){
+ const f=friends();
+ return `<div class="stack"><h1>Messages</h1>${f.length?f.map(p=>{const last=(S.msgs[p.id]||[]).slice(-1)[0];return `<button class="space row" data-act="openChat" data-v="${p.id}"><div class="avatar">${initials(p.name)}</div><div class="grow"><b>${p.name}</b><div class="small mute" style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${last?esc(last.text):'Say hello'}</div></div>${S.unread[p.id]?'<span class="badge">new</span>':''}</button>`}).join(''):'<div class="card stack"><p>Messages open once a connection request is accepted.</p><button data-act="tab" data-v="friends">Find students</button></div>'}</div>`}
+
+function profileView(){const st=status();return `<div class="stack"><h1>My profile</h1>
+ <div class="card stack"><h2>Visibility</h2>${toggle('discover','Student discovery','Others can find your profile.')}${toggle('share','Share where I am','Connections only, and it expires.',!S.discover)}
+ ${st?`<p class="small">Sharing ${space(st.space).name} until ${clock(st.until)}.</p><button data-act="clearStatus">Stop sharing</button>`:'<p class="small mute">You are not sharing a location. Open a space to check in.</p>'}</div>
+ <div class="card stack">${profileFields()}</div>
+ ${S.blocked.length?`<div class="card stack"><h2>Blocked</h2>${S.blocked.map(id=>`<div class="row"><span class="grow">${person(id).name}</span><button data-act="unblock" data-v="${id}">Unblock</button></div>`).join('')}</div>`:''}
+ <button data-act="reset">Sign out and reset demo</button></div>`}
+
+const clock=t=>new Date(t).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+
+function render(){
+ const old=$.querySelector('main'), y=old&&old.dataset.k===key()?old.scrollTop:0;
+ if(S.step!=='app'){$.innerHTML=onboarding()}
+ else{
+  let body,composer='';
+  if(S.chat){const p=person(S.chat);S.unread[p.id]=false;
+   body=`<div class="stack"><div class="row"><button class="link" data-act="closeChat">‹ Back</button><div class="grow"><h2>${p.name}</h2></div><button class="link" data-act="block" data-v="${p.id}">Block</button></div>
+   <p class="small mute">Replies are simulated in this prototype.</p>${(S.msgs[p.id]||[]).map(m=>`<div class="bubble ${m.me?'me':''}">${esc(m.text)}</div>`).join('')}
+   <button data-act="invite">Suggest an open spot</button></div>`;
+   composer=`<form class="composer"><input id="msg" aria-label="Message" placeholder="Message ${p.name.split(' ')[0]}" maxlength="300" autocomplete="off"><button class="primary">Send</button></form>`}
+  else body={spaces:spacesView,friends:friendsView,messages:messagesView,profile:profileView}[S.tab]();
+  const n={friends:S.discover?Object.values(S.rel).filter(r=>r==='incoming').length:0,messages:Object.values(S.unread).filter(Boolean).length};
+  const draft=document.getElementById('msg')?.value, focused=document.activeElement?.id==='msg';
+  $.innerHTML=`<main data-k="${key()}">${body}</main>${composer}<nav>${[['spaces','Spaces'],['friends','Friends'],['messages','Messages'],['profile','Profile']].map(([k,v])=>`<button data-act="tab" data-v="${k}" ${S.tab===k?'aria-current="page"':''}>${v}${n[k]?`<span class="badge">${n[k]}</span>`:''}</button>`).join('')}</nav>`;
+  const inp=document.getElementById('msg');if(inp&&draft){inp.value=draft}if(inp&&focused)inp.focus();
+ }
+ const m=$.querySelector('main');if(m)m.scrollTop=S.chat?m.scrollHeight:y;
+ save();
+}
+const key=()=>[S.step,S.tab,S.space,S.chat].join('|');
+
+function toast(t){document.getElementById('toast')?.remove();const d=document.createElement('div');d.id='toast';d.setAttribute('role','status');d.textContent=t;$.appendChild(d);setTimeout(()=>d.remove(),2200)}
+function say(id,text){(S.msgs[id]=S.msgs[id]||[]).push({me:true,text});render();
+ setTimeout(()=>{if(S.rel[id]!=='friends')return;(S.msgs[id]=S.msgs[id]||[]).push({text:'Sounds good. See you there!'});if(S.chat!==id)S.unread[id]=true;render()},1400)}
+
+const act={
+ email(){const v=document.getElementById('email').value.trim();
+  if(!/^[^\s@]+@newschool\.edu$/i.test(v)){document.getElementById('err').textContent='Use an address that ends in @newschool.edu.';return false}S.email=v;S.step='profile'},
+ sample(){S.me={name:'Sample Student',school:'Parsons',major:'Industrial Design',interests:['Sketching','Materials'],style:STYLES[0]};S.discover=true;S.step='app'},
+ toPrivacy(){if(!S.me.name.trim()){document.getElementById('err').textContent='Add your name to continue.';return false}S.step='privacy'},
+ finish(){S.step='app'},
+ tab(v){S.tab=v;S.space=null;S.chat=null},
+ filter(v){S.filter=v}, space(v){S.space=v}, back(){S.space=null},
+ report(v){S.reports[S.space]={s:v,at:NOW()};render();toast('Report shared');return false},
+ checkin(v){S.status={space:S.space,until:NOW()+v*60000}}, clearStatus(){S.status=null},
+ interest(v){const a=S.me.interests;a.includes(v)?a.splice(a.indexOf(v),1):a.push(v)}, style(v){S.me.style=v},
+ enable(){S.discover=true},
+ connect(v){S.rel[v]='sent';setTimeout(()=>{if(S.rel[v]!=='sent')return;S.rel[v]='friends';render();toast(person(v).name+' accepted your request')},2500)},
+ accept(v){S.rel[v]='friends'}, decline(v){delete S.rel[v]},
+ openChat(v){S.tab='messages';S.chat=v;S.space=null}, closeChat(){S.chat=null},
+ invite(){const s=SPACES.find(x=>report(x.id)?.s==='open');if(!s){toast('No open spots reported right now');return false}say(S.chat,`Want to study at ${s.name}? (${s.where})`);return false},
+ block(v){S.blocked.push(v);delete S.rel[v];delete S.msgs[v];delete S.unread[v];S.chat=null;render();toast('Blocked. Undo it in Profile.');return false},
+ unblock(v){S.blocked=S.blocked.filter(x=>x!==v)},
+ reset(){S=fresh()}
+};
+$.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;if(act[b.dataset.act](b.dataset.v)!==false)render()});
+$.addEventListener('input',e=>{const f=e.target.dataset.field;if(f){S.me[f]=e.target.value;save()}});
+$.addEventListener('change',e=>{const k=e.target.dataset.toggle;if(!k)return;S[k]=e.target.checked;if(!S.discover){S.share=false}if(!S.share)S.status=null;render()});
+$.addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('msg'),t=i.value.trim();if(t){i.value='';say(S.chat,t)}});
+$.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='email'){if(act.email()!==false)render()}});
+setInterval(()=>{const a=document.activeElement;if(S.step==='app'&&!(a&&/INPUT|SELECT/.test(a.tagName)))render()},60000);
+render();
+})();
+</script>
+</body>
+</html>
